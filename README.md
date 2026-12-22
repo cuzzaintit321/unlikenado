@@ -1,3 +1,5 @@
+![UnlikeNado — Facebook reaction cleanup for Chrome](assets/unlikenado.webp)
+
 # UnlikeNado
 
 A local Chrome Manifest V3 extension for removing Facebook likes and reactions from an explicit date range. It works through the English desktop Activity Log in a dedicated tab. No build step, API keys, external services or cloud storage.
