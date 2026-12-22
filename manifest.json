@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "UnlikeNado",
+  "version": "1.0.0",
+  "description": "Manage Facebook Likes and reactions by date. Review your selection, monitor each batch and schedule optional daily cleanup.",
+  "permissions": ["storage","alarms","notifications","activeTab"],
+  "icons":{"128":"icon.png"},
+  "action":{"default_popup":"panel.html","default_title":"UnlikeNado"},
+  "background":{"service_worker":"worker.js"},
+  "content_scripts":[{
+    "matches":["https://www.facebook.com/*/allactivity*","https://facebook.com/*/allactivity*"],
+    "js":["common.js","activity.js"]
+  }]
+}
