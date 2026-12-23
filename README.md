@@ -6,6 +6,18 @@ A local Chrome Manifest V3 extension for removing Facebook likes and reactions f
 
 **Removal is permanent.** Start with one day you actually want to clear. Stop any old console automation before starting. Do not use multiple copies on overlapping dates.
 
+## Engineering overview
+
+A local browser extension with separate controls, background coordination and page interaction logic. Explicit date intervals and progress feedback help an operator bound a permanent cleanup operation; changes to Facebook's Activity Log can affect automation behavior.
+
+**Source map**
+
+- [`manifest.json`](manifest.json) — Manifest V3 capabilities.
+- [`panel.js`](panel.js) — Operator controls.
+- [`worker.js`](worker.js) — Background coordination.
+- [`activity.js`](activity.js) — Activity Log interaction.
+- [`tests`](tests) — Fixtures and behavior tests.
+
 ## Install
 
 1. Extract the ZIP to a folder you will keep. If using GitHub, download the repository ZIP and extract it.
