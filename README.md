@@ -39,3 +39,7 @@ node tests/browser.cjs
 ```
 
 The browser test accepts CHROME_BIN for an existing Chromium executable. It intercepts page requests, uses mock Chrome APIs and simulated reactions, and never needs a Facebook account. It does not validate a real extension installation or Meta's live page.
+
+## License
+
+The original proprietary material is covered by the [LICENSE](LICENSE) notice. All rights reserved, subject to existing rights and applicable terms.
