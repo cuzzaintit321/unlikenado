@@ -1,33 +1,72 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>UnlikeNado</title>
-<link rel="stylesheet" href="panel.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnlikeNado</title>
+<link rel="stylesheet" href="panel.css">
+</head>
 <body>
-<header><img src="icon.png" width="36" height="36" alt=""><h1>Unlike<span>Nado</span></h1><b id="badge">Ready</b></header>
+<header>
+  <img src="icon.png" width="36" height="36" alt="">
+  <h1>Unlike<span>Nado</span></h1>
+  <b id="badge">Ready</b>
+</header>
 <main>
-<section class="meter">
-<div class="row"><strong id="heading">Activity cleanup</strong><button id="focus" class="link" hidden>View tab ↗</button></div>
-<p id="note" role="status">Open Likes and reactions in Facebook’s Activity Log.</p>
-<progress id="progress" value="0" max="100"></progress>
-<div id="track">Calendar progress</div>
-<div class="stats"><div><b id="batches">0</b>Batches</div><div><b id="count">0</b>Submitted</div><div><b id="eta">—</b>Est. left</div></div>
-</section>
-<div id="setup">
-<label for="range">Cleanup range</label>
-<select id="range"><option value="">Custom dates</option></select>
-<div class="row dates"><label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label></div>
-<button class="main" id="review">Review cleanup →</button>
-</div>
-<div id="controls" hidden>
-<div class="row"><button class="main" id="pause">Pause</button><button class="main" id="resume">Resume</button><button id="stop">Stop</button></div>
-</div>
-<p id="error" role="alert"></p>
-<details id="schedule"><summary>Daily cleanup <span id="when">Off</span></summary>
-<p>Remove the previous calendar day’s reactions at local time. Use one computer only. Chrome must be running.</p>
-<div class="row"><input type="time" id="time" aria-label="Local time" value="02:00"><button id="enable">Enable</button><button id="disable">Turn off</button></div>
-</details>
-<details><summary>Recent runs</summary><div id="history"></div></details>
-<footer>Local only · Submitted totals are estimates</footer>
+  <section class="meter" aria-label="Cleanup progress">
+    <div class="row">
+      <strong id="heading">Activity cleanup</strong>
+      <button id="focus" class="link" type="button" hidden>View tab ↗</button>
+    </div>
+    <p id="note" role="status" aria-live="polite">Open Likes and reactions in Facebook’s Activity Log.</p>
+    <progress id="progress" value="0" max="100" aria-labelledby="track"></progress>
+    <div id="track">Calendar progress</div>
+    <div class="stats">
+      <div><b id="batches">0</b>Batches</div>
+      <div><b id="count">0</b>Submitted</div>
+      <div><b id="eta">—</b>Est. left</div>
+    </div>
+  </section>
+  <div id="setup">
+    <label for="range">Cleanup range</label>
+    <select id="range"><option value="">Custom dates</option></select>
+    <div class="row dates">
+      <label>From<input id="from" type="date"></label>
+      <label>Through<input id="to" type="date"></label>
+    </div>
+    <button class="main" id="review" type="button">Review cleanup →</button>
+  </div>
+  <div id="controls" hidden>
+    <div class="row">
+      <button class="main" id="pause" type="button">Pause</button>
+      <button class="main" id="resume" type="button">Resume</button>
+      <button id="stop" type="button">Stop</button>
+    </div>
+  </div>
+  <p id="error" role="alert"></p>
+  <details id="schedule">
+    <summary>Daily cleanup <span id="when">Off</span></summary>
+    <p>Remove the previous calendar day’s reactions at local time. Use one computer only. Chrome must be running.</p>
+    <div class="row">
+      <input type="time" id="time" aria-label="Local time" value="02:00">
+      <button id="enable" type="button">Enable</button>
+      <button id="disable" type="button">Turn off</button>
+    </div>
+  </details>
+  <details>
+    <summary>Recent runs</summary>
+    <div id="history"></div>
+  </details>
+  <footer>Local only · Submitted totals are estimates</footer>
 </main>
-<dialog id="dialog"><strong id="title"></strong><p id="summary"></p><div class="row"><button id="cancel">Cancel</button><button id="accept">Confirm</button></div></dialog>
+<dialog id="dialog" aria-labelledby="title" aria-describedby="summary">
+  <strong id="title"></strong>
+  <p id="summary"></p>
+  <div class="row">
+    <button id="cancel" type="button">Cancel</button>
+    <button id="accept" type="button">Confirm</button>
+  </div>
+</dialog>
 <script src="common.js"></script><script src="presets.js"></script><script src="panel.js"></script>
-</body></html>
+</body>
+</html>

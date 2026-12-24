@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Node ${{ matrix.node-version }} checks
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['20', '22']
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Verify clean unpacked extension layout
+        run: test ! -e node_modules
+
+      - name: Syntax check all JavaScript files
+        run: |
+          for file in *.js tests/*.cjs; do
+            node --check "$file"
+          done
+
+      - name: Validate manifest.json
+        run: |
+          node -e "
+            const fs = require('node:fs'), assert = require('node:assert/strict');
+            const m = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            assert.equal(m.manifest_version, 3);
+            assert.deepEqual(m.permissions, ['storage', 'alarms', 'notifications', 'activeTab']);
+            assert.equal(m.content_security_policy?.extension_pages, \"script-src 'self'; object-src 'none';\");
+            assert.equal(m.host_permissions, undefined);
+          "
+
+      - name: Run logic tests
+        run: node tests/logic.cjs
+
+      - name: Run unit and integration test suite
+        run: node --test tests/*.test.cjs
+
+  browser-smoke:
+    name: Offline Playwright browser test
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright into /tmp and run offline browser fixture
+        run: |
+          mkdir -p /tmp/pw
+          npm install --prefix /tmp/pw --no-save playwright
+          /tmp/pw/node_modules/.bin/playwright install chromium
+          NODE_PATH=/tmp/pw/node_modules node tests/browser.cjs
+          test ! -e node_modules
